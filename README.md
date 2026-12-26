@@ -1,6 +1,6 @@
-# CK Sync
+# CK Sync and Backup
 
-**Keeps two folders in step, safely.** CK Sync shows you what it is about to do and why, before it changes
+**Keeps two folders in step, safely.** CK Sync and Backup shows you what it is about to do and why, before it changes
 anything. Whatever it replaces or deletes is kept in a backup folder, and every copy is checked after it is
 made. It follows renames, can keep a pair one-way, and can sync by itself on a schedule, even when nobody is
 logged in.
@@ -13,35 +13,35 @@ winget install epatels.CKSync
 
 ## What it does
 
-- **Backup, beside Sync (new in 3.12).** Press **Backup**, choose the folder and where to keep it, and choose
+- **Backup, beside Sync (new in 4.0).** Press **Backup**, choose the folder and where to keep it, and choose
   **Encrypted** or **Not encrypted**. A new password is checked rule by rule as you type it.
-- **Backup without encryption (new in 3.12).** The newest backup is an ordinary folder (`Current`) you can open in File
-  Explorer. Only files that are later changed or removed are kept again, so unchanged files take no extra space. CK Sync
+- **Backup without encryption (new in 4.0).** The newest backup is an ordinary folder (`Current`) you can open in File
+  Explorer. Only files that are later changed or removed are kept again, so unchanged files take no extra space. CK Sync and Backup
   puts older versions together for you (**Backup versions**). It can run every hour, 6 hours, day or week. Anyone who
   can open the folder can read it. Do not change anything inside it by hand.
-- **Encrypted, versioned backups (new in 3.0, window in 3.1).** **Backup** in the window, or `CK_Sync_cli backup`, copies a folder into a *vault* folder. Everything in
+- **Encrypted, versioned backups (new in 4.0).** **Backup** in the window, or `CK_Sync_cli backup`, copies a folder into a *vault* folder. Everything in
   it, file names included, is encrypted (AES-256). Every backup is a dated version, and data that did not change is
   stored once, so many versions take little space. Restore one file or a whole version; nothing is overwritten. You
   get a **recovery key** to save as a file: either it or the password opens the vault, and without both nobody can.
-  Every vault contains its own restore script, so it can be restored on any computer without CK Sync (see
+  Every vault contains its own restore script, so it can be restored on any computer without CK Sync and Backup (see
   [VAULT_FORMAT.md](VAULT_FORMAT.md)). Every backup is logged, and problems come with clear next steps.
   **Schedule…** backs a folder up every hour, 6 hours, day or week; Windows protects the key for your account.
   In the window you browse every version, tick the files you want and restore them. Passwords must be strong (12+
   characters, not common words); see [BACKUP_SECURITY.md](BACKUP_SECURITY.md) for how it is protected and its limits.
-- **A tour and one settings window (new in 3.8).** A first-run tour lights each control with a plain explanation (Help, Take the tour),
-  and Settings, All settings… gathers every setting in one window. Each dialog says what it is for (3.9).
-- **A clearer main window (new in 3.6).** A status card says what is going on and gives one main button; filter chips show counts;
+- **A tour and one settings window (new in 4.0).** A first-run tour lights each control with a plain explanation (Help, Take the tour),
+  and Settings, All settings… gathers every setting in one window. Each dialog says what it is for.
+- **A clearer main window (new in 4.0).** A status card says what is going on and gives one main button; filter chips show counts;
   the side-by-side file pairs stay. The sidebar has one Add pair button and a More menu; the pair list shows progress rings, and the tray icon tells what is running. A running sync or backup, including a background one, shows live in the pair list and in a panel with its files.
-- **Undo last sync (new in 3.0).** Brings back the files the last sync replaced or deleted.
-- **Activity log (new in 3.0).** What every sync did in plain words, with search and copy, plus a warning when a
+- **Undo last sync (new in 4.0).** Brings back the files the last sync replaced or deleted.
+- **Activity log (new in 4.0).** What every sync did in plain words, with search and copy, plus a warning when a
   background pair has not synced for over 3 days.
 
-- **Versions, Sync now and status (new in 3.11).** *Get files back* also lists every kept version of one file. The
+- **Versions, Sync now and status (new in 4.0).** *Get files back* also lists every kept version of one file. The
   icon near the clock has *Sync now*, and its notifications open the pair concerned. A pair whose drive is not
   connected says *Waiting for drive*, and the main window shows when its folders were last backed up
-  (read from the backup logs, so backups made by earlier versions count). Clicking a notification from a background
-  run opens its pair too (3.11.1).
-- **Get files back (new in 2.1).** *Get files back…* lists what CK Sync kept when it replaced or deleted files, by day,
+  (read from the backup logs, so older backup logs count). Clicking a notification from a background
+  run opens its pair too.
+- **Get files back (new in 2.1).** *Get files back…* lists what CK Sync and Backup kept when it replaced or deleted files, by day,
   on disk or in the cloud. Tick files, press *Put back*, or save a copy to another folder. A file in the way is kept too.
 - **Alerts (new in 2.1).** Settings, Alerts: a Windows message and/or e-mail when a pair keeps failing (after 3 runs
   in a row by default), told once, and again when it works again.
@@ -56,7 +56,7 @@ winget install epatels.CKSync
 - **`status --json` (new in 2.1)** for scripts and monitoring.
 - **Cloud storage (new in 2.0).** Either side of a pair can be a folder in **Google Drive, OneDrive or Dropbox**
   (or another service under *Other provider*: Box, pCloud, WebDAV, SFTP, S3, MEGA and more). Sign in once under
-  *Settings, Cloud accounts*; CK Sync never sees your password. Cloud to cloud pairs work too. Replaced or deleted
+  *Settings, Cloud accounts*; CK Sync and Backup never sees your password. Cloud to cloud pairs work too. Replaced or deleted
   cloud files are kept in a `.cksyncbackup` folder inside the cloud folder. Cloud access is done by the bundled
   [rclone](https://rclone.org/) (MIT licence).
 - **Two files, not just two folders (new in 2.0).** A pair can keep one file in step with another file, with the same
@@ -69,9 +69,9 @@ winget install epatels.CKSync
 - **Two-way sync of folder pairs.** Pick a left and a right folder: a local folder, a pen drive, an external
   disk, or a network share. New and changed files are carried both ways, and a deletion on one side is carried
   to the other.
-- **Preview first.** *Preview* lists every file CK Sync would copy, move, replace, keep or delete, with the
+- **Preview first.** *Preview* lists every file CK Sync and Backup would copy, move, replace, keep or delete, with the
   reason for each. Nothing changes until you press *Sync* and confirm.
-- **Follows renames and moves.** Rename a file, or move it to another folder, on one side and CK Sync makes the
+- **Follows renames and moves.** Rename a file, or move it to another folder, on one side and CK Sync and Backup makes the
   same rename on the other side, without copying the file again or deleting anything.
 - **One-way pairs.** Make a pair a *mirror* (the destination becomes a copy of the source) or *add and update
   only* (nothing is ever deleted on the destination), in either direction. The source side is never changed.
@@ -93,7 +93,7 @@ winget install epatels.CKSync
   size and date are not read again and again. The time left counts deletions, moves and the checking of copies too,
   so it counts down steadily instead of showing 0 and climbing. Details and the trade-offs are in the manual
   (`INSTRUCTIONS.md`, *Speed, and the time left*); both speed-ups can be switched off under *Settings*.
-- **Pen drives.** Plug in a drive that has a pair on it while CK Sync is open and it offers to preview that pair.
+- **Pen drives.** Plug in a drive that has a pair on it while CK Sync and Backup is open and it offers to preview that pair.
 - **Getting-started wizard.** The first time you run it, a short guide explains pairs in plain words and helps you
   make your first one.
 - **Live status for every pair.** The pair list shows a turning ring while a pair is being checked or synced,
@@ -105,8 +105,8 @@ winget install epatels.CKSync
 - **Per-pair background sync (new in 2.1.14).** Every pair can have its own trigger: for example one pair every
   4 hours while another syncs soon after its files change (or both). Set it in the pair's Edit window, or in
   *Settings, Background sync* with the schedule box in its row. The *Also sync when Windows shuts down*
-  option was taken out of the window (it did not work reliably). CK Sync no longer shows a pop-up when it starts at
-  login, and its notices are named "CK Sync" instead of "Python".
+  option was taken out of the window (it did not work reliably). CK Sync and Backup no longer shows a pop-up when it starts at
+  login, and its notices are named "CK Sync and Backup" instead of "Python".
 - **Sync by itself, even when logged out.** Choose which pairs to keep in step and how often (from every 15
   minutes to once a day). It runs through Windows Task Scheduler, also with nobody logged in. If anything looks
   wrong it holds that pair back and changes nothing.
@@ -116,7 +116,7 @@ winget install epatels.CKSync
 - **Command line.** `CK_Sync_cli.exe` does the same without a window, for scripts and schedulers.
 - **Updates itself.** It checks this page once a day. An update is installed only if it carries the
   developer's signature and matches its checksum, and never while a sync is running.
-- **Private.** No usage statistics, no tracking, no accounts of ours. CK Sync contacts GitHub to ask whether a newer
+- **Private.** No usage statistics, no tracking, no accounts of ours. CK Sync and Backup contacts GitHub to ask whether a newer
   version exists, and, only if you add a cloud account or switch on e-mail alerts, that service. Cloud sign-in details are
   stored encrypted on your PC. Read the full [privacy policy](PRIVACY.md).
 
@@ -126,7 +126,7 @@ winget install epatels.CKSync
 ## Install
 
 1. Download `CK_Sync_Setup_<version>.exe` from the [Releases page](https://github.com/epatels/ck-sync/releases/latest).
-2. Run it. It installs CK Sync for all users of the PC, so Windows asks for administrator rights.
+2. Run it. It installs CK Sync and Backup for all users of the PC, so Windows asks for administrator rights.
 3. The program is not code-signed, so Windows SmartScreen may show *Windows protected your PC* the first
    time. Choose **More info**, then **Run anyway**.
 
@@ -138,7 +138,7 @@ certutil -hashfile CK_Sync_Setup_<version>.exe SHA256
 
 ## Quick start
 
-1. Open CK Sync and press **Add**. Choose a name and the two folders.
+1. Open CK Sync and Backup and press **Add**. Choose a name and the two folders.
 2. Press **Preview** and read what it would do.
 3. Press **Sync** and confirm.
 
@@ -147,7 +147,7 @@ certutil -hashfile CK_Sync_Setup_<version>.exe SHA256
 ## Keeping pairs in sync automatically
 
 Choose **Settings, Background sync**, tick the pairs, pick how often, and keep *Run even when I am not logged
-in*. Windows asks for your Windows password once, to run the sync while you are logged out; CK Sync never
+in*. Windows asks for your Windows password once, to run the sync while you are logged out; CK Sync and Backup never
 stores it. Each run is noted in `%APPDATA%\CK Sync\logs\background.log`, and a pair that needs your attention
 shows an amber warning in the window.
 
@@ -193,7 +193,7 @@ files use `python -m syncapp` instead. Add `-h` to any command for help.
   `--wake` (wake the PC from sleep); `--logged-in-only` (no password needed, but it runs only while you are logged
   in); `--password-env NAME` (read your Windows password from this environment variable instead of asking);
   `--pair NAME_OR_NUMBER` (repeatable) or `--all-pairs`; `--db FILE`. Without `--logged-in-only` it asks for your
-  Windows password, which is handed to Windows and never stored by CK Sync.
+  Windows password, which is handed to Windows and never stored by CK Sync and Backup.
 
 The directions for `--direction` are: `two_way` (both sides keep each other up to date), `lr_mirror` (the right
 side becomes a copy of the left), `lr_add` (new and changed files go left to right; nothing is deleted on the
@@ -224,14 +224,14 @@ free space) it holds that pair back and changes nothing. What each run did is wr
 
 ## Updates
 
-CK Sync checks this repository's [Releases](https://github.com/epatels/ck-sync/releases) when it starts and
+CK Sync and Backup checks this repository's [Releases](https://github.com/epatels/ck-sync/releases) when it starts and
 once a day, downloads a newer version quietly, and installs it the next time you close or start the program.
 **Settings, Updates** switches this to "tell me, and let me choose". A download that does not match its signed
 checksum is deleted and never run.
 
 ## Uninstall
 
-Use **Settings, Apps** in Windows and remove *CK Sync*. This also removes the background-sync schedule. Your
+Use **Settings, Apps** in Windows and remove *CK Sync and Backup*. This also removes the background-sync schedule. Your
 pairs, settings and logs stay in `%APPDATA%\CK Sync` until you delete that folder. The `.cksyncbackup`
 folders next to your files are yours to keep or delete.
 
@@ -249,10 +249,10 @@ passwords, access tokens, e-mail addresses or private file names. Black out anyt
 
 ## Privacy
 
-**CK Sync does not collect, send or sell any personal information.** There are no accounts with us, no usage
+**CK Sync and Backup does not collect, send or sell any personal information.** There are no accounts with us, no usage
 statistics and no tracking. Your pairs, settings, logs and backups stay on your PC.
 
-CK Sync uses the internet only to:
+CK Sync and Backup uses the internet only to:
 
 - ask GitHub whether a newer version exists (the installer version; the Microsoft Store version is updated by the Store),
 - talk to a cloud service (Google Drive, OneDrive, Dropbox and so on), only if you add a cloud account,
@@ -262,6 +262,6 @@ The full text is in the [privacy policy](PRIVACY.md).
 
 ## About this repository
 
-This repository holds the downloads. CK Sync is closed-source software and its source code is not published.
-It is provided as is, without warranty. CK Sync keeps a backup of anything it replaces or deletes, but that is
+This repository holds the downloads. CK Sync and Backup is closed-source software and its source code is not published.
+It is provided as is, without warranty. CK Sync and Backup keeps a backup of anything it replaces or deletes, but that is
 no substitute for a real backup of files that matter to you.
