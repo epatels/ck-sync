@@ -13,6 +13,34 @@ winget install epatels.CKSync
 
 ## What it does
 
+- **Backup, beside Sync (new in 3.12).** Press **Backup**, choose the folder and where to keep it, and choose
+  **Encrypted** or **Not encrypted**. A new password is checked rule by rule as you type it.
+- **Backup without encryption (new in 3.12).** The newest backup is an ordinary folder (`Current`) you can open in File
+  Explorer. Only files that are later changed or removed are kept again, so unchanged files take no extra space. CK Sync
+  puts older versions together for you (**Backup versions**). It can run every hour, 6 hours, day or week. Anyone who
+  can open the folder can read it. Do not change anything inside it by hand.
+- **Encrypted, versioned backups (new in 3.0, window in 3.1).** **Backup** in the window, or `CK_Sync_cli backup`, copies a folder into a *vault* folder. Everything in
+  it, file names included, is encrypted (AES-256). Every backup is a dated version, and data that did not change is
+  stored once, so many versions take little space. Restore one file or a whole version; nothing is overwritten. You
+  get a **recovery key** to save as a file: either it or the password opens the vault, and without both nobody can.
+  Every vault contains its own restore script, so it can be restored on any computer without CK Sync (see
+  [VAULT_FORMAT.md](VAULT_FORMAT.md)). Every backup is logged, and problems come with clear next steps.
+  **Schedule…** backs a folder up every hour, 6 hours, day or week; Windows protects the key for your account.
+  In the window you browse every version, tick the files you want and restore them. Passwords must be strong (12+
+  characters, not common words); see [BACKUP_SECURITY.md](BACKUP_SECURITY.md) for how it is protected and its limits.
+- **A tour and one settings window (new in 3.8).** A first-run tour lights each control with a plain explanation (Help, Take the tour),
+  and Settings, All settings… gathers every setting in one window. Each dialog says what it is for (3.9).
+- **A clearer main window (new in 3.6).** A status card says what is going on and gives one main button; filter chips show counts;
+  the side-by-side file pairs stay. The sidebar has one Add pair button and a More menu; the pair list shows progress rings, and the tray icon tells what is running. A running sync or backup, including a background one, shows live in the pair list and in a panel with its files.
+- **Undo last sync (new in 3.0).** Brings back the files the last sync replaced or deleted.
+- **Activity log (new in 3.0).** What every sync did in plain words, with search and copy, plus a warning when a
+  background pair has not synced for over 3 days.
+
+- **Versions, Sync now and status (new in 3.11).** *Get files back* also lists every kept version of one file. The
+  icon near the clock has *Sync now*, and its notifications open the pair concerned. A pair whose drive is not
+  connected says *Waiting for drive*, and the main window shows when its folders were last backed up
+  (read from the backup logs, so backups made by earlier versions count). Clicking a notification from a background
+  run opens its pair too (3.11.1).
 - **Get files back (new in 2.1).** *Get files back…* lists what CK Sync kept when it replaced or deleted files, by day,
   on disk or in the cloud. Tick files, press *Put back*, or save a copy to another folder. A file in the way is kept too.
 - **Alerts (new in 2.1).** Settings, Alerts: a Windows message and/or e-mail when a pair keeps failing (after 3 runs
@@ -35,7 +63,8 @@ winget install epatels.CKSync
   or a different name, on disk or in the cloud, with the same preview, backups and keep-both rules.
 - **Background sync per pair (new in 2.0).** Each pair can follow the global schedule, be off, or have its own
   schedule (every N minutes or daily at a time). *Use for all pairs* applies the global schedule to every pair that
-  has no choice of its own, including pairs added later.
+  has no choice of its own, including pairs added later. All pairs are in one list with a tick and a schedule box
+  each.
 
 - **Two-way sync of folder pairs.** Pick a left and a right folder: a local folder, a pen drive, an external
   disk, or a network share. New and changed files are carried both ways, and a deletion on one side is carried
@@ -75,7 +104,7 @@ winget install epatels.CKSync
   bars match.
 - **Per-pair background sync (new in 2.1.14).** Every pair can have its own trigger: for example one pair every
   4 hours while another syncs soon after its files change (or both). Set it in the pair's Edit window, or in
-  *Settings, Background sync* with **Schedule of the selected pair...**. The *Also sync when Windows shuts down*
+  *Settings, Background sync* with the schedule box in its row. The *Also sync when Windows shuts down*
   option was taken out of the window (it did not work reliably). CK Sync no longer shows a pop-up when it starts at
   login, and its notices are named "CK Sync" instead of "Python".
 - **Sync by itself, even when logged out.** Choose which pairs to keep in step and how often (from every 15
@@ -90,6 +119,9 @@ winget install epatels.CKSync
 - **Private.** No usage statistics, no tracking, no accounts of ours. CK Sync contacts GitHub to ask whether a newer
   version exists, and, only if you add a cloud account or switch on e-mail alerts, that service. Cloud sign-in details are
   stored encrypted on your PC. Read the full [privacy policy](PRIVACY.md).
+
+- **Check deletions first.** A sync that deletes something names the items and can run without deleting.
+- **Compare both sides** of one item, **drag two folders** onto the window to add a pair, and use F5, Ctrl+Enter and Ctrl+N.
 
 ## Install
 
