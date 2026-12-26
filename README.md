@@ -13,13 +13,13 @@ winget install epatels.CKSync
 
 ## What it does
 
-- **Backup, beside Sync (new in 4.0).** Press **Backup**, choose the folder and where to keep it, and choose
-  **Encrypted** or **Not encrypted**. A new password is checked rule by rule as you type it.
-- **Backup without encryption (new in 4.0).** The newest backup is an ordinary folder (`Current`) you can open in File
+- **Backup tasks, separate from sync pairs (new in 4.1).** Switch to **Backup** at the top left, press **Add backup**,
+  choose the folder and where to keep it, and choose **Encrypted** or **Not encrypted**. A new password is checked rule by rule as you type it.
+- **Backup without encryption (new in 4.1).** The newest backup is an ordinary folder (`Current`) you can open in File
   Explorer. Only files that are later changed or removed are kept again, so unchanged files take no extra space. CK Sync and Backup
-  puts older versions together for you (**Backup versions**). It can run every hour, 6 hours, day or week. Anyone who
+  puts older versions together for you (**Versions and restore**). It can run every hour, 6 hours, day or week. Anyone who
   can open the folder can read it. Do not change anything inside it by hand.
-- **Encrypted, versioned backups (new in 4.0).** **Backup** in the window, or `CK_Sync_cli backup`, copies a folder into a *vault* folder. Everything in
+- **Encrypted, versioned backups (new in 4.1).** A backup task, or `CK_Sync_cli backup`, copies a folder into a *vault* folder. Everything in
   it, file names included, is encrypted (AES-256). Every backup is a dated version, and data that did not change is
   stored once, so many versions take little space. Restore one file or a whole version; nothing is overwritten. You
   get a **recovery key** to save as a file: either it or the password opens the vault, and without both nobody can.
@@ -28,15 +28,15 @@ winget install epatels.CKSync
   **Schedule…** backs a folder up every hour, 6 hours, day or week; Windows protects the key for your account.
   In the window you browse every version, tick the files you want and restore them. Passwords must be strong (12+
   characters, not common words); see [BACKUP_SECURITY.md](BACKUP_SECURITY.md) for how it is protected and its limits.
-- **A tour and one settings window (new in 4.0).** A first-run tour lights each control with a plain explanation (Help, Take the tour),
+- **A tour and one settings window (new in 4.1).** A first-run tour lights each control with a plain explanation (Help, Take the tour),
   and Settings, All settings… gathers every setting in one window. Each dialog says what it is for.
-- **A clearer main window (new in 4.0).** A status card says what is going on and gives one main button; filter chips show counts;
+- **A clearer main window (new in 4.1).** A status card says what is going on and gives one main button; filter chips show counts;
   the side-by-side file pairs stay. The sidebar has one Add pair button and a More menu; the pair list shows progress rings, and the tray icon tells what is running. A running sync or backup, including a background one, shows live in the pair list and in a panel with its files.
-- **Undo last sync (new in 4.0).** Brings back the files the last sync replaced or deleted.
-- **Activity log (new in 4.0).** What every sync did in plain words, with search and copy, plus a warning when a
+- **Undo last sync (new in 4.1).** Brings back the files the last sync replaced or deleted.
+- **Activity log (new in 4.1).** What every sync did in plain words, with search and copy, plus a warning when a
   background pair has not synced for over 3 days.
 
-- **Versions, Sync now and status (new in 4.0).** *Get files back* also lists every kept version of one file. The
+- **Versions, Sync now and status (new in 4.1).** *Get files back* also lists every kept version of one file. The
   icon near the clock has *Sync now*, and its notifications open the pair concerned. A pair whose drive is not
   connected says *Waiting for drive*, and the main window shows when its folders were last backed up
   (read from the backup logs, so older backup logs count). Clicking a notification from a background
