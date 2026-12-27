@@ -30,7 +30,7 @@ winget install epatels.CKSync
   characters, not common words); see [BACKUP_SECURITY.md](BACKUP_SECURITY.md) for how it is protected and its limits.
 - **A tour and one settings window (new in 4.1).** A first-run tour lights each control with a plain explanation (Help, Take the tour),
   and Settings, All settings… gathers every setting in one window. Each dialog says what it is for.
-- **A clearer main window (new in 4.1).** A status card says what is going on and gives one main button; filter chips show counts;
+- **A clearer main window.** A status card says what is going on, with separate Preview and Sync buttons, each on only when it can be used; filter chips show counts;
   the side-by-side file pairs stay. The sidebar has one Add pair button and a More menu; the pair list shows progress rings, and the tray icon tells what is running. A running sync or backup, including a background one, shows live in the pair list and in a panel with its files.
 - **Undo last sync (new in 4.1).** Brings back the files the last sync replaced or deleted.
 - **Activity log (new in 4.1).** What every sync did in plain words, with search and copy, plus a warning when a
@@ -114,7 +114,7 @@ winget install epatels.CKSync
   background tasks) and **soon after files change**.
 - **Smooth.** The window stays responsive while thousands of files are copied, and the mouse wheel glides.
 - **Command line.** `CK_Sync_cli.exe` does the same without a window, for scripts and schedulers.
-- **Updates itself.** It checks this page once a day. An update is installed only if it carries the
+- **Keeps itself up to date.** It checks this page and asks before updating. An update is installed only if it carries the
   developer's signature and matches its checksum, and never while a sync is running.
 - **Private.** No usage statistics, no tracking, no accounts of ours. CK Sync and Backup contacts GitHub to ask whether a newer
   version exists, and, only if you add a cloud account or switch on e-mail alerts, that service. Cloud sign-in details are
@@ -225,8 +225,8 @@ free space) it holds that pair back and changes nothing. What each run did is wr
 ## Updates
 
 CK Sync and Backup checks this repository's [Releases](https://github.com/epatels/ck-sync/releases) when it starts and
-once a day, downloads a newer version quietly, and installs it the next time you close or start the program.
-**Settings, Updates** switches this to "tell me, and let me choose". A download that does not match its signed
+every few hours. When there is a newer version it shows what is new and asks: update now, remind me later, or skip
+that version. **Settings, Updates** can switch this to installing without asking. A download that does not match its signed
 checksum is deleted and never run.
 
 ## Uninstall
