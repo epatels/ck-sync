@@ -29,7 +29,7 @@ winget install epatels.CKSync
   In the window you browse every version, tick the files you want and restore them. Passwords must be strong (12+
   characters, not common words); see [BACKUP_SECURITY.md](BACKUP_SECURITY.md) for how it is protected and its limits.
 - **A tour and one settings window (new in 4.1).** A first-run tour lights each control with a plain explanation (Help, Take the tour),
-  and Settings, All settings… gathers every setting in one window. Each dialog says what it is for.
+  and **Settings** in the menu bar (Ctrl+,) opens one window with every setting. Each dialog says what it is for.
 - **A clearer main window.** A status card says what is going on, with separate Preview and Sync buttons, each on only when it can be used; filter chips show counts;
   the side-by-side file pairs stay. The sidebar has one Add pair button and a More menu; the pair list shows progress rings, and the tray icon tells what is running. A running sync or backup, including a background one, shows live in the pair list and in a panel with its files.
 - **Undo last sync (new in 4.1).** Brings back the files the last sync replaced or deleted.
@@ -98,7 +98,7 @@ winget install epatels.CKSync
   make your first one.
 - **Live status for every pair.** The pair list shows a turning ring while a pair is being checked or synced,
   a green tick when it is finished or already in step, and a clear warning when something needs a look.
-- **Dark, Light or the same as Windows (new in 2.1.12 and 2.1.13).** Pick the look in **Settings > Theme**; it changes
+- **Dark, Light or the same as Windows (new in 2.1.12 and 2.1.13).** Pick the look in **Settings, General**; it changes
   at once, in every window, and is remembered. Dark (the default) is near-black with a gold accent, Light is near-white
   with a terracotta accent. The **Sync** button and the row of the chosen pair use the accent colour. On Windows the title
   bars match.
@@ -226,7 +226,7 @@ free space) it holds that pair back and changes nothing. What each run did is wr
 
 CK Sync and Backup checks this repository's [Releases](https://github.com/epatels/ck-sync/releases) when it starts and
 every few hours. When there is a newer version it shows what is new and asks: update now, remind me later, or skip
-that version. **Settings, Updates** can switch this to installing without asking. A download that does not match its signed
+that version. **Settings, Updates** can switch this to installing without asking. A Microsoft Store copy is updated by the Store: there the same window has buttons that open its Store page. A download that does not match its signed
 checksum is deleted and never run.
 
 ## Uninstall
